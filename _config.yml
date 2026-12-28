@@ -1,0 +1,16 @@
+title: Eagle Reports
+description: Mississippi River bald eagle outlooks and field observations by 0xAperture
+url: https://0xaperture.github.io
+baseurl: /eagle-reports
+markdown: kramdown
+permalink: /reports/:year/:month/:day/:title/
+timezone: America/Chicago
+main_site_url: https://0xaperture.github.io/
+exclude: [README.md, docs, Gemfile, Gemfile.lock]
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: report
+      report_type: Report
