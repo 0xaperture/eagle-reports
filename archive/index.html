@@ -1,0 +1,14 @@
+---
+layout: default
+title: Report archive
+---
+<section class="archive-head"><span class="studio-label">Eagle Reports</span><h1>Report archive.</h1><p>Dated forecasts, observations and field reports in reverse chronological order.</p></section>
+<section class="report-section">
+{% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for year in years %}
+<h2 class="archive-year">{{ year.name }}</h2>
+{% for post in year.items %}{% include report-card.html post=post %}{% endfor %}
+{% else %}
+<div class="empty-state"><h3>No reports published yet.</h3><p>The archive will update automatically when reports are added.</p></div>
+{% endfor %}
+</section>

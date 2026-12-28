@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="report-detail prose">
+<a class="text-link back-link" href="{{ '/archive/' | relative_url }}">All reports</a>
+<div class="report-meta"><span class="type">{{ page.report_type | default: 'Report' | escape }}</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %d, %Y' }}</time></div>
+<h1>{{ page.title | escape }}</h1>
+{% if page.summary %}<p class="report-summary">{{ page.summary | escape }}</p>{% endif %}
+{% if page.forecast_start or page.as_of or page.confidence %}
+<dl class="report-facts">
+{% if page.forecast_start and page.forecast_end %}<div><dt>Forecast period</dt><dd>{{ page.forecast_start | date: '%b %d' }} – {{ page.forecast_end | date: '%b %d, %Y' }}</dd></div>{% endif %}
+{% if page.as_of %}<div><dt>Data as of</dt><dd>{{ page.as_of | escape }}</dd></div>{% endif %}
+{% if page.confidence %}<div><dt>Confidence</dt><dd>{{ page.confidence | escape }}</dd></div>{% endif %}
+</dl>
+{% endif %}
+{% if page.image %}<figure><img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: 'Report illustration' | escape }}">{% if page.image_caption %}<figcaption>{{ page.image_caption | escape }}</figcaption>{% endif %}</figure>{% endif %}
+{{ content }}
+<p class="notice">Forecasts are estimates. Conditions change, sightings are not guaranteed, and observations should be interpreted with their stated date and source.</p>
+</article>
